@@ -1,0 +1,33 @@
+== A1 rejected and valid requests
+A|Valid request, seat free|200|Registration successful. Ticket issued.
+A|Same student, event full|409|Event capacity reached. No seats available.
+A|Other student, event full|409|Event capacity reached. No seats available.
+A|Same student, seats free|409|User is already registered for this event.
+A|Deadline passed|400|Registration deadline has passed.
+A|Draft event|404|Event is not open for registration.
+A|Unknown event|404|Event is not open for registration.
+B|Valid request, seat free|200|Registration successful. Ticket issued.
+B|Same student, event full|409|Event full or closed.
+B|Other student, event full|409|Event full or closed.
+B|Same student, seats free|409|User is already registered for this event.
+B|Deadline passed|409|Event full or closed.
+B|Draft event|409|Event full or closed.
+B|Unknown event|409|Event full or closed.
+== A2 overbooking: 1000 clients, 150 seats
+A|run 1|codes {409: 850, 200: 150}|regs 150|tickets 150|seats 0
+A|run 2|codes {200: 150, 409: 850}|regs 150|tickets 150|seats 0
+A|run 3|codes {200: 150, 409: 850}|regs 150|tickets 150|seats 0
+A|run 4|codes {409: 850, 200: 150}|regs 150|tickets 150|seats 0
+A|run 5|codes {409: 850, 200: 150}|regs 150|tickets 150|seats 0
+B|run 1|codes {409: 850, 200: 150}|regs 150|tickets 150|seats 0
+B|run 2|codes {200: 150, 409: 850}|regs 150|tickets 150|seats 0
+B|run 3|codes {409: 850, 200: 150}|regs 150|tickets 150|seats 0
+B|run 4|codes {409: 850, 200: 150}|regs 150|tickets 150|seats 0
+B|run 5|codes {409: 850, 200: 150}|regs 150|tickets 150|seats 0
+== A3 duplicates
+A|{200: 1, 409: 199}|regs 1|seats 149
+B|{409: 199, 200: 1}|regs 1|seats 149
+scan {409: 99, 200: 1}
+logs (('SUCCESS', 1), ('DUPLICATE_ATTEMPT', 99))
+states (('USED', 'ATTENDED'),)
+audit rows: 0
