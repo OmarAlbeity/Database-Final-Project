@@ -1,0 +1,22 @@
+first cancel: (200, 'Registration cancelled. Seat released.') seats 5
+repeat cancel: (409, 'No active registration to cancel.') seats 5
+re-register: (409, 'User is already registered for this event.')
+  deadlock retries: 0
+race 1: {('cancel', 409): 53, ('scan', 200): 53, ('cancel', 200): 47, ('scan', 403): 47}
+  final (('REVOKED', 'CANCELLED', 47), ('USED', 'ATTENDED', 53)) seats 47
+  deadlock retries: 0
+race 2: {('cancel', 409): 48, ('scan', 200): 48, ('cancel', 200): 52, ('scan', 403): 52}
+  final (('REVOKED', 'CANCELLED', 52), ('USED', 'ATTENDED', 48)) seats 52
+  deadlock retries: 0
+race 3: {('cancel', 200): 53, ('scan', 403): 53, ('cancel', 409): 47, ('scan', 200): 47}
+  final (('REVOKED', 'CANCELLED', 53), ('USED', 'ATTENDED', 47)) seats 53
+  deadlock retries: 0
+race 4: {('cancel', 409): 48, ('scan', 200): 48, ('cancel', 200): 52, ('scan', 403): 52}
+  final (('REVOKED', 'CANCELLED', 52), ('USED', 'ATTENDED', 48)) seats 52
+  deadlock retries: 0
+race 5: {('cancel', 409): 58, ('scan', 200): 58, ('cancel', 200): 42, ('scan', 403): 42}
+  final (('REVOKED', 'CANCELLED', 42), ('USED', 'ATTENDED', 58)) seats 42
+app SELECT allowed
+app UPDATE denied, error 1142
+app DELETE denied, error 1142
+app CALL register: (200, 'Registration successful. Ticket issued.')
